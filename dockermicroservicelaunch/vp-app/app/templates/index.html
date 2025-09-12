@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>VP App — SRE Intro</title>
+    <style>
+      body { font-family: Inter, Arial, sans-serif; max-width: 800px; margin: 40px auto; line-height:1.6; }
+      header { margin-bottom: 24px; }
+      h1 { margin: 0 0 8px 0; }
+      .topic { background:#f7f7f9; padding:12px 14px; border-radius:8px; margin:10px 0; }
+      footer { margin-top:30px; color:#666; font-size:0.9em; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Site Reliability Engineering (SRE) — quick primer</h1>
+      <p>Small brochure about core ideas you should know as an SRE.</p>
+    </header>
+
+    {% for title, desc in topics.items() %}
+      <div class="topic">
+        <strong>{{ title }}</strong>
+        <div>{{ desc }}</div>
+      </div>
+    {% endfor %}
+
+    <footer>
+      <div>API health: <a href="/api/health">/api/health</a></div>
+    </footer>
+  </body>
+</html>
