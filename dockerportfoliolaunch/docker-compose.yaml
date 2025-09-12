@@ -1,0 +1,8 @@
+version: "3.9"
+services:
+  portfolio:
+    image: dockerlrnz1/portfolio-jar:latest
+    container_name: portfolio-9090
+    ports:
+      - "9090:8080"
+    restart: unless-stopped
