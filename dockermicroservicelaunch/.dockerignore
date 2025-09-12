@@ -1,0 +1,9 @@
+# .dockerignore
+*.pyc
+__pycache__/
+.env
+.vscode/
+node_modules/
+.git
+.build/
+*.log

@@ -1,0 +1,133 @@
+# 🚀 vp-app Docker Commands Cheat-Sheet (dockerlrnz1)
+
+## Build & Run with Docker Compose
+
+try { docker compose up --build -d } catch { docker-compose up --build -d }
+
+
+## Build Image (manual)
+
+docker build -t vp-app-app:local .\app
+
+
+## Run Container (manual)
+
+docker run -d --name vp-app-backend -p 8080:5000 vp-app-app:local
+
+
+## Check Running Containers
+
+docker ps
+
+
+## Show Port Mapping
+
+docker port vp-app-backend
+
+
+## Logs (single container)
+
+docker logs -f vp-app-backend
+
+
+## Tag for Docker Hub
+
+docker tag vp-app-app:local dockerlrnz1/vp-app-app:latest
+
+
+## Login to Docker Hub
+
+docker login
+
+
+## Push Image to Docker Hub
+
+docker push dockerlrnz1/vp-app-app:latest
+
+
+## Pull & Run from Docker Hub
+
+docker run -d -p 8080:5000 dockerlrnz1/vp-app-app:latest
+
+
+## Stop & Remove Container
+
+docker stop vp-app-backend && docker rm vp-app-backend
+
+
+## Remove Images (cleanup)
+
+docker rmi -f dockerlrnz1/vp-app-app:latest vp-app-app:local
+
+
+vp-app commands (Windows ) — annotated with analogies & tech notes
+Author: dockerlrnz1
+Location: project root (vp-app)
+NOTE: Run these commands from the project root where docker-compose.yml exists.
+Make sure Docker Desktop is running before running Docker commands.
+
+1) Quick local test using docker compose (build & run)
+Analogy: Build the car in the garage and start it to test drive.
+Tech: Build images from Dockerfiles and run the services defined in docker-compose.
+try { docker compose up --build -d } catch { docker-compose up --build -d }
+
+2) Check containers and ports
+Analogy: Look at the garage to see which cars are running and which door they're using.
+Tech: 'docker ps' shows running containers; 'docker port' shows host->container port mapping.
+docker ps
+docker port vp-app-backend
+
+3) View logs
+Analogy: Listen to the engine noise to make sure everything is running smoothly.
+Tech: Stream compose logs or a single container's logs for debugging.
+docker compose logs -f
+docker logs -f vp-app-backend
+
+4) Test endpoints from Windows 
+Analogy: Tap the horn and check the dashboard light.
+Tech: Use Invoke-WebRequest to see HTTP status or body; verifies the app is responding.
+Invoke-WebRequest http://localhost:8080/ -UseBasicParsing | Select-Object -ExpandProperty StatusCode
+(Invoke-WebRequest http://localhost:8080/api/health -UseBasicParsing).Content
+
+5) Stop and remove
+Analogy: Turn off the car and put it back in the garage.
+Tech: Gracefully stop and remove containers created by compose.
+try { docker compose down } catch { docker-compose down }
+
+6) Build image manually (optional)
+Analogy: Manually build a single component instead of running the full assembly line.
+Tech: Build the Docker image from the app folder (reads app/Dockerfile).
+docker build -t vp-app-app:local .\app
+
+7) Run the image mapping host port 8080 -> container port 5000
+Analogy: Park the built car at the curb so anyone can test drive it from outside.
+Tech: Run container detached and publish container port 5000 on host 8080.
+docker run -d --name vp-app-backend -p 8080:5000 vp-app-app:local
+
+8) Stop / remove
+Analogy: Turn the car off and tow it away.
+docker stop vp-app-backend
+docker rm vp-app-backend
+
+9) Tag & push to Docker Hub (your account: dockerlrnz1)
+Analogy: Put your brand sticker and serial number on the boxed product, then ship to warehouse.
+Tech: Tag local image with your Docker Hub path and push; login required (use token for 2FA).
+docker tag vp-app-app:local dockerlrnz1/vp-app-app:1.0.0
+docker tag vp-app-app:local dockerlrnz1/vp-app-app:latest
+
+10) Login (use password or Personal Access Token if 2FA enabled)
+Analogy: Token = spare key for automated systems.
+Tech: 'docker login' authenticates your client to Docker Hub.
+docker login
+
+11) Push the images
+Analogy: Upload the labeled boxes to your online warehouse.
+Tech: Push each tag to Docker Hub so others can pull it.
+docker push dockerlrnz1/vp-app-app:1.0.0
+docker push dockerlrnz1/vp-app-app:latest
+
+12) Verify by pulling and running the pushed image
+Analogy: Ask your friend to pick up the box from the warehouse and run it.
+docker pull dockerlrnz1/vp-app-app:latest
+docker run --rm -p 8080:5000 dockerlrnz1/vp-app-app:latest
+
