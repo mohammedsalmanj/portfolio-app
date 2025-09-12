@@ -1,0 +1,62 @@
+1. Dockerfile → Build and Run
+
+If you have a Dockerfile:
+
+# Build an image from Dockerfile
+docker build -t myapp:1.0 .
+
+# Run a container from that image
+docker run -d -p 8080:8080 myapp:1.0
+
+
+👉 -t = tag name,
+👉 -d = detached (background),
+👉 -p = port mapping (host:container).
+
+2. docker-compose.yml → Build and Run
+
+If you have a docker-compose.yml:
+
+# Build and start all services
+docker-compose up --build -d
+
+# Just build without starting
+docker-compose build
+
+# Start without rebuilding
+docker-compose up -d
+
+# Stop all containers
+docker-compose down
+
+
+👉 Compose handles multiple services (like web + db + cache) with one command.
+👉 If your app has only one Dockerfile, you can still use compose but it’s overkill unless you plan to add DB, cache, etc.
+
+3. Quick Analogy
+
+Dockerfile = recipe for making one dish (one image).
+
+docker build = cooking the dish.
+
+docker run = serving the dish on a plate (container).
+
+docker-compose = restaurant manager who cooks all dishes and serves them together.
+
+
+ull the image from Docker Hub
+docker pull dockerlrnz1/dockerlrnz1:latest
+
+
+Check it’s downloaded:
+
+docker images | grep dockerlrnz1
+
+
+No code needed locally for this step — the image contains everything the container needs.
+
+2) Run with docker run (single container)
+
+Basic run (map container port 80 → host 3000):
+
+docker run -d --name my-client -p 3000:80 dockerlrnz1/dockerlrnz1:latest
